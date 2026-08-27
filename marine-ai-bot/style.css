@@ -232,7 +232,6 @@ body{
   flex-direction:column;
   min-width:0;
   height:100vh;
-  overflow:hidden;
   background:var(--depth);
   isolation:isolate;
 }
@@ -240,23 +239,21 @@ body{
 .deck::before{
   content:'';
   position:absolute;
-  top:-220px;
+  top:-160px;
   left:50%;
   transform:translateX(-50%);
-  width:850px;
-  height:850px;
+  width:560px;
+  height:560px;
   border-radius:50%;
   background:radial-gradient(
     circle,
     rgba(51,199,173,.30) 0%,
-    rgba(51,199,173,.18) 25%,
-    rgba(20,100,105,.10) 45%,
-    rgba(7,27,38,.02) 65%,
-    transparent 75%
+    rgba(51,199,173,.16) 30%,
+    rgba(20,100,105,.08) 55%,
+    transparent 78%
   );
-  filter:blur(35px);
   pointer-events:none;
-  z-index:0;  
+  z-index:0;
 }
 
 .deck > *{
@@ -264,24 +261,6 @@ body{
   z-index:1;
 }
 
-.welcome{ position:relative; }
-.welcome::before{
-  content:'';
-  position:absolute;
-  top:-120px;
-  left:50%;
-  transform:translateX(-50%);
-  width:720px;
-  height:720px;
-  border-radius:50%;
-  background:radial-gradient(circle,
-    rgba(51,199,173,.28) 0%,
-    rgba(51,199,173,.14) 32%,
-    rgba(20,70,80,.06) 55%,
-    transparent 75%);
-  z-index:0;
-  pointer-events:none;
-}
 .welcome h1, .welcome p, .welcome .suggestion-row{
   position:relative;
   z-index:1;
@@ -555,16 +534,6 @@ body{
 
 :focus-visible{outline:2px solid var(--seafoam); outline-offset:2px;}
 
-
-.welcome{ position:relative; }
-.specter-orb{
-  position:absolute;
-  top:-70px; left:50%;
-  transform:translateX(-50%);
-  width:380px; height:380px;
-  z-index:0;
-  pointer-events:none;
-}
 .welcome h1, .welcome p, .welcome .suggestion-row{
   position:relative;
   z-index:1;
