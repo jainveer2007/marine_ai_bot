@@ -1,4 +1,4 @@
-const SAFETY_WORDS = ['safe','tomorrow','today','weather','wind','wave','storm','forecast','go out','head out','conditions','fishing tonight','tide report'];
+const SAFETY_WORDS = ['safe', 'tomorrow', 'today', 'weather', 'wind', 'wave', 'storm', 'forecast', 'go out', 'head out', 'conditions', 'fishing tonight', 'tide report'];
 
 export function isSafetyQuestion(text) {
   const lower = text.toLowerCase();

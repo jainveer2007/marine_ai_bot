@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const SUGGESTIONS = [
   { label: "Is it safe to fish tomorrow?",      q: "Is it safe to fish tomorrow?" },
@@ -20,8 +20,7 @@ export default function ChatScroll({ messages, onSuggestion }) {
     <section className="chat-scroll" id="chatScroll" ref={scrollRef}>
       {!hasMessages && (
         <div className="welcome" id="welcome">
-          <h1>Tidewatch</h1>
-          <p>Ask before you cast off. Tidewatch checks wind, waves and weather where it can, and knows the basics of what's living out there.</p>
+          <h1>Hey, what&apos;s up?</h1>
           <div className="suggestion-row">
             {SUGGESTIONS.map(s => (
               <button key={s.q} className="suggestion-chip" onClick={() => onSuggestion(s.q)}>

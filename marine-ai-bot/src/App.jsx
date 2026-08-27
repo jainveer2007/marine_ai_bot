@@ -19,16 +19,16 @@ function initChats() {
 }
 
 export default function App() {
-  const [chats, setChats]         = useState(initChats);
-  const [activeId, setActiveId]   = useState(() => {
+  const [chats, setChats] = useState(initChats);
+  const [activeId, setActiveId] = useState(() => {
     const stored = localStorage.getItem(LS_ACTIVE);
     const all = loadJSON(LS_CHATS, []);
     if (stored && all.find(c => c.id === stored)) return stored;
     return all[0]?.id || null;
   });
-  const [location, setLocation]   = useState(() => loadJSON(LS_LOCATION, null));
+  const [location, setLocation] = useState(() => loadJSON(LS_LOCATION, null));
   const [portInput, setPortInput] = useState(() => { const l = loadJSON(LS_LOCATION, null); return l ? l.name : ""; });
-  const [horizon, setHorizon]     = useState({ state: "idle", text: "Set a home port, then ask about tomorrow's water." });
+  const [horizon, setHorizon] = useState({ state: "idle", text: "Set a home port." });
 
   const activeChat = chats.find(c => c.id === activeId);
   const activeMessages = activeChat ? activeChat.messages : [];
@@ -93,14 +93,14 @@ export default function App() {
         const mTimes = marine.hourly?.time ?? [];
         const fTimes = forecast.hourly?.time ?? [];
         const mi = pickIndex(mTimes), fi = pickIndex(fTimes);
-        const waveM   = marine.hourly?.wave_height?.[mi] ?? 0;
+        const waveM = marine.hourly?.wave_height?.[mi] ?? 0;
         const windKmh = forecast.hourly?.wind_speed_10m?.[fi] ?? 0;
         const gustKmh = forecast.hourly?.wind_gusts_10m?.[fi] ?? 0;
-        const code    = forecast.hourly?.weathercode?.[fi] ?? 0;
-        const whenLabel = fTimes[fi] ? new Date(fTimes[fi]).toLocaleString(undefined, { weekday:"short", hour:"numeric", minute:"2-digit" }) : "the next window";
+        const code = forecast.hourly?.weathercode?.[fi] ?? 0;
+        const whenLabel = fTimes[fi] ? new Date(fTimes[fi]).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }) : "the next window";
         const verdict = computeVerdict({ waveM, windKmh, gustKmh, code });
         setHorizonState(verdict.level, `${location.name} — ${verdict.level.toUpperCase()} around ${whenLabel}.`);
-        const bannerText = verdict.level==="safe" ? "✅ Looks fishable" : verdict.level==="caution" ? "⚠️ Use judgment" : "⛔ Not recommended";
+        const bannerText = verdict.level === "safe" ? "✅ Looks fishable" : verdict.level === "caution" ? "⚠️ Use judgment" : "⛔ Not recommended";
         return `
           <div class="verdict-banner ${verdict.level}">${bannerText}</div>
           <p>For <b>${location.name}</b>, near <b>${whenLabel}</b>: ${verdict.reasons.join("; ")}.</p>
@@ -136,8 +136,8 @@ export default function App() {
     setChats(prev => {
       const next = prev.map(c => {
         if (c.id !== activeId) return c;
-        const title = c.title === "New log entry" ? (text.length > 42 ? text.slice(0,42)+"…" : text) : c.title;
-        return { ...c, title, messages: [...c.messages, { role:"user", html: userHtml }, typingMsg] };
+        const title = c.title === "New log entry" ? (text.length > 42 ? text.slice(0, 42) + "…" : text) : c.title;
+        return { ...c, title, messages: [...c.messages, { role: "user", html: userHtml }, typingMsg] };
       });
       persist(next, activeId);
       return next;
@@ -151,7 +151,7 @@ export default function App() {
       const next = prev.map(c => {
         if (c.id !== activeId) return c;
         const msgs = c.messages.filter(m => !m._typing);
-        return { ...c, messages: [...msgs, { role:"bot", html: replyHtml }] };
+        return { ...c, messages: [...msgs, { role: "bot", html: replyHtml }] };
       });
       persist(next, activeId);
       return next;
